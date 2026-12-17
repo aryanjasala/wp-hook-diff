@@ -1,0 +1,32 @@
+{
+    "from": "6.9",
+    "to": "7.0",
+    "added": [
+        "block_core_breadcrumbs_items",
+        "block_core_breadcrumbs_post_type_settings",
+        "default_role_dropdown_excluded_roles",
+        "font-library-wp-admin_init",
+        "font-library_init",
+        "options-connectors-wp-admin_init",
+        "options-connectors_init",
+        "plugins_list_status_text",
+        "propagate_network_user_spam_to_blogs",
+        "rest_block_hooks_post_types",
+        "wp_ai_client_default_request_timeout",
+        "wp_ai_client_prevent_prompt",
+        "wp_ai_client_{$event_name}",
+        "wp_connectors_init",
+        "wp_get_archives_args",
+        "wp_supports_ai",
+        "wp_trigger_error_always_run",
+        "wp_trigger_error_trigger_error"
+    ],
+    "removed": [],
+    "deprecated": [],
+    "changed": [],
+    "deprecated_functions_added": [
+        "addslashes_gpc",
+        "block_core_navigation_block_contains_core_navigation",
+        "wp_sanitize_script_attributes"
+    ]
+}

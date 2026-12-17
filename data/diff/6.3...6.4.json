@@ -1,0 +1,42 @@
+{
+    "from": "6.3",
+    "to": "6.4",
+    "added": [
+        "block_widgets_no_javascript_message",
+        "deprecated_class_run",
+        "deprecated_class_trigger_error",
+        "hooked_block_types",
+        "pre_get_available_post_mime_types",
+        "pre_unzip_file",
+        "pre_wp_get_https_detection_errors",
+        "pre_wp_get_loading_optimization_attributes",
+        "quick_edit_enabled_for_post_type",
+        "quick_edit_enabled_for_taxonomy",
+        "unzip_file",
+        "wp_admin_notice",
+        "wp_admin_notice_args",
+        "wp_admin_notice_markup",
+        "wp_authorize_application_redirect_url_invalid_protocols",
+        "wp_get_loading_optimization_attributes",
+        "wp_loading_optimization_force_header_contexts",
+        "wp_post_revision_meta_keys",
+        "wp_trigger_error_run"
+    ],
+    "removed": [],
+    "deprecated": [
+        "http_api_transports"
+    ],
+    "changed": [],
+    "deprecated_functions_added": [
+        "_admin_bar_bump_cb",
+        "_inject_theme_attribute_in_block_template_content",
+        "_remove_theme_attribute_in_block_template_content",
+        "_wp_theme_json_webfonts_handler",
+        "print_embed_styles",
+        "print_emoji_styles",
+        "the_block_template_skip_link",
+        "wp_admin_bar_header",
+        "wp_img_tag_add_decoding_attr",
+        "wp_update_https_detection_errors"
+    ]
+}

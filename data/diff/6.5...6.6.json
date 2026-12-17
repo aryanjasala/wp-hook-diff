@@ -1,0 +1,30 @@
+{
+    "from": "6.5",
+    "to": "6.6",
+    "added": [
+        "activate_tinymce_for_media_description",
+        "delete_post_{$post->post_type}",
+        "deleted_post_{$post->post_type}",
+        "frontpage_template_hierarchy",
+        "index_template_hierarchy",
+        "interactivity_process_directives",
+        "lang_dir_for_domain",
+        "page_template_hierarchy",
+        "site_status_autoloaded_options_action_to_perform",
+        "site_status_autoloaded_options_limit_description",
+        "site_status_autoloaded_options_size_limit",
+        "wp_autoload_values_to_autoload",
+        "wp_default_autoload_value",
+        "wp_max_autoloaded_option_size",
+        "wp_theme_files_cache_ttl",
+        "{$template_type}_template_hierarchy"
+    ],
+    "removed": [],
+    "deprecated": [],
+    "changed": [],
+    "deprecated_functions_added": [
+        "WP_Theme_JSON::set_spacing_sizes",
+        "wp_interactivity_process_directives_of_interactive_blocks",
+        "wp_render_elements_support"
+    ]
+}

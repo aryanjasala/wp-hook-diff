@@ -1,0 +1,57 @@
+{
+    "from": "5.1",
+    "to": "5.2",
+    "added": [
+        "category_list_link_attributes",
+        "comment_duplicate_message",
+        "comment_flood_message",
+        "debug_information",
+        "disable_formats_dropdown",
+        "generate_recovery_mode_key",
+        "get_feed_build_date",
+        "get_template_part",
+        "is_protected_endpoint",
+        "login_headertext",
+        "ms_user_list_site_class",
+        "networks_pre_query",
+        "oembed_iframe_title_attribute",
+        "populate_site_meta",
+        "post_column_taxonomy_links",
+        "recovery_email_support_info",
+        "recovery_mode_begin_url",
+        "recovery_mode_cookie_length",
+        "recovery_mode_email",
+        "recovery_mode_email_link_ttl",
+        "recovery_mode_email_rate_limit",
+        "search_form_args",
+        "site_status_test_php_modules",
+        "site_status_tests",
+        "sites_pre_query",
+        "users_have_additional_content",
+        "wp_body_open",
+        "wp_die_jsonp_handler",
+        "wp_die_xml_handler",
+        "wp_direct_php_update_url",
+        "wp_fatal_error_handler_enabled",
+        "wp_is_php_version_acceptable",
+        "wp_php_error_args",
+        "wp_php_error_message",
+        "wp_protected_ajax_actions",
+        "wp_should_handle_php_error",
+        "wp_signature_hosts",
+        "wp_signature_softfail",
+        "wp_signature_url",
+        "wp_trusted_keys"
+    ],
+    "removed": [],
+    "deprecated": [
+        "login_headertitle"
+    ],
+    "changed": [
+        {
+            "name": "postbox_classes_{$screen_id}_{$box_id}",
+            "what": "renamed from postbox_classes_{$page}_{$id}"
+        }
+    ],
+    "deprecated_functions_added": []
+}

@@ -1,0 +1,38 @@
+{
+    "from": "6.4",
+    "to": "6.5",
+    "added": [
+        "after_plugin_row_meta",
+        "block_core_navigation_listable_blocks",
+        "font_dir",
+        "get_block_type_uses_context",
+        "get_block_type_variations",
+        "hooked_block",
+        "hooked_block_{$hooked_block_type}",
+        "image_save_progressive",
+        "load_translation_file",
+        "new_admin_email_subject",
+        "pre_get_language_files_from_path",
+        "rest_font_collections_collection_params",
+        "rest_prepare_font_collection",
+        "rest_prepare_wp_font_face",
+        "rest_prepare_wp_font_family",
+        "rest_wp_font_face_collection_params",
+        "rest_wp_font_family_collection_params",
+        "script_module_loader_src",
+        "translation_file_format",
+        "wp_admin_canonical_url",
+        "wp_is_rest_endpoint",
+        "wp_plugin_dependencies_slug"
+    ],
+    "removed": [],
+    "deprecated": [],
+    "changed": [],
+    "deprecated_functions_added": [
+        "Custom_Image_Header::create_attachment_object",
+        "WP_Site_Icon::create_attachment_object",
+        "block_core_file_ensure_interactivity_dependency",
+        "block_core_image_ensure_interactivity_dependency",
+        "block_core_query_ensure_interactivity_dependency"
+    ]
+}

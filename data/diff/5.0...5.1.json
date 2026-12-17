@@ -1,0 +1,85 @@
+{
+    "from": "5.0",
+    "to": "5.1",
+    "added": [
+        "allow_empty_comment",
+        "block_editor_no_javascript_message",
+        "comments_list_table_query_args",
+        "download_url_error_max_body_size",
+        "edit_post_{$post->post_type}",
+        "get_schedule",
+        "has_post_thumbnail",
+        "load_script_textdomain_relative_path",
+        "load_script_translation_file",
+        "load_script_translations",
+        "mu_plugin_loaded",
+        "network_plugin_loaded",
+        "plugin_loaded",
+        "pre_clear_scheduled_hook",
+        "pre_count_users",
+        "pre_get_ready_cron_jobs",
+        "pre_get_scheduled_event",
+        "pre_load_script_translations",
+        "pre_render_block",
+        "pre_reschedule_event",
+        "pre_schedule_event",
+        "pre_unschedule_event",
+        "pre_unschedule_hook",
+        "pre_wp_is_site_initialized",
+        "pre_wp_unique_post_slug",
+        "registered_taxonomy_for_object_type",
+        "render_block_data",
+        "rest_post_search_query",
+        "unregistered_taxonomy_for_object_type",
+        "users_pre_query",
+        "wp_delete_site",
+        "wp_die_json_handler",
+        "wp_initialize_site",
+        "wp_initialize_site_args",
+        "wp_insert_site",
+        "wp_insert_term_duplicate_term_check",
+        "wp_kses_uri_attributes",
+        "wp_normalize_site_data",
+        "wp_targeted_link_rel",
+        "wp_uninitialize_site",
+        "wp_update_php_url",
+        "wp_update_site",
+        "wp_using_themes",
+        "wp_validate_site_data",
+        "wp_validate_site_deletion",
+        "x_redirect_by"
+    ],
+    "removed": [],
+    "deprecated": [
+        "delete_blog",
+        "deleted_blog",
+        "wpmu_new_blog"
+    ],
+    "changed": [
+        {
+            "name": "admin_action_{$action}",
+            "what": "renamed from admin_action_{$_REQUEST['action']}"
+        },
+        {
+            "name": "network_admin_edit_{$action}",
+            "what": "renamed from network_admin_edit_{$_GET['action']}"
+        },
+        {
+            "name": "network_sites_updated_message_{$action}",
+            "what": "renamed from network_sites_updated_message_{$_GET['updated']}"
+        },
+        {
+            "name": "wp_ajax_nopriv_{$action}",
+            "what": "renamed from wp_ajax_nopriv_{$_REQUEST['action']}"
+        },
+        {
+            "name": "wp_ajax_{$action}",
+            "what": "renamed from wp_ajax_{$_REQUEST['action']}"
+        }
+    ],
+    "deprecated_functions_added": [
+        "insert_blog",
+        "install_blog",
+        "install_blog_defaults"
+    ]
+}

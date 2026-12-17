@@ -1,0 +1,34 @@
+{
+    "from": "5.9",
+    "to": "6.0",
+    "added": [
+        "edit_custom_thumbnail_sizes",
+        "media_date_column_time",
+        "plugin_install_description",
+        "pre_wp_filesize",
+        "register_{$post_type}_post_type_args",
+        "register_{$taxonomy}_taxonomy_args",
+        "registered_post_type_{$post_type}",
+        "registered_taxonomy_{$taxonomy}",
+        "retrieve_password_notification_email",
+        "send_retrieve_password_email",
+        "term_exists_default_query_args",
+        "the_author_link",
+        "wp_admin_bar_show_site_icons",
+        "wp_content_img_tag",
+        "wp_filesize",
+        "wp_is_large_user_count"
+    ],
+    "removed": [],
+    "deprecated": [],
+    "changed": [],
+    "deprecated_functions_added": [
+        "WP_Theme_JSON::should_override_preset",
+        "image_attachment_fields_to_save",
+        "wp_add_iframed_editor_assets_html",
+        "wp_render_duotone_filter_preset",
+        "wp_skip_border_serialization",
+        "wp_skip_dimensions_serialization",
+        "wp_skip_spacing_serialization"
+    ]
+}

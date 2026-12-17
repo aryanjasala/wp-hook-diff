@@ -1,0 +1,23 @@
+{
+    "from": "6.1",
+    "to": "6.2",
+    "added": [
+        "comment_author_link_rel",
+        "comment_reply_to_unapproved_comment",
+        "post_search_columns",
+        "pre_wp_load_alloptions",
+        "wp_get_attachment_link_attributes",
+        "wp_internal_hosts",
+        "wp_save_post_revision_revisions_before_deletion",
+        "wp_set_password"
+    ],
+    "removed": [],
+    "deprecated": [],
+    "changed": [],
+    "deprecated_functions_added": [
+        "WP_Media_List_Table::column_desc",
+        "WP_Theme_JSON_Resolver::theme_has_support",
+        "_resolve_home_block_template",
+        "get_page_by_title"
+    ]
+}

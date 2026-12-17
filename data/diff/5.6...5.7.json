@@ -1,0 +1,42 @@
+{
+    "from": "5.6",
+    "to": "5.7",
+    "added": [
+        "block_type_metadata",
+        "block_type_metadata_settings",
+        "login_site_html_link",
+        "lostpassword_user_data",
+        "paginate_links_output",
+        "pre_months_dropdown_query",
+        "pre_wp_mail",
+        "pre_wp_update_https_detection_errors",
+        "render_block_{$this->name}",
+        "the_title_export",
+        "update_post_term_count_statuses",
+        "upgrader_install_package_result",
+        "wp_authorize_application_password_form_approved_no_js",
+        "wp_direct_update_https_url",
+        "wp_iframe_tag_add_loading_attr",
+        "wp_image_src_get_dimensions",
+        "wp_inline_script_attributes",
+        "wp_is_site_protected_by_basic_auth",
+        "wp_list_table_show_post_checkbox",
+        "wp_robots",
+        "wp_script_attributes",
+        "wp_should_replace_insecure_home_url",
+        "wp_update_https_url",
+        "{$action}_overrides"
+    ],
+    "removed": [
+        "wp_get_default_privacy_policy_content"
+    ],
+    "deprecated": [],
+    "changed": [],
+    "deprecated_functions_added": [
+        "WP_REST_Application_Passwords_Controller::do_permissions_check",
+        "WP_REST_Themes_Controller::sanitize_theme_status",
+        "noindex",
+        "wp_no_robots",
+        "wp_sensitive_page_meta"
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "from": "7.0",
+    "to": "7.1",
+    "added": [
+        "font-library-wp-admin_boot_dependencies",
+        "font-library_boot_dependencies",
+        "is_user_member_of_blog",
+        "login_remember_me_help_text",
+        "options-connectors-wp-admin_boot_dependencies",
+        "options-connectors_boot_dependencies",
+        "rest_abilities_collection_params",
+        "wp_ability_execute_result",
+        "wp_ability_invoked",
+        "wp_ability_normalize_input",
+        "wp_ability_permission_result",
+        "wp_ability_validate_input",
+        "wp_ability_validate_output",
+        "wp_ai_client_cache_group",
+        "wp_auto_approve_ping",
+        "wp_client_side_media_processing_enabled",
+        "wp_get_abilities_item_include",
+        "wp_get_abilities_result",
+        "wp_json_schema_allowed_keywords",
+        "wp_pre_execute_ability",
+        "wp_should_disable_pings_for_environment"
+    ],
+    "removed": [],
+    "deprecated": [],
+    "changed": [],
+    "deprecated_functions_added": [
+        "WP_HTML_Open_Elements::has_element_in_select_scope",
+        "_wp_has_noncharacters_fallback",
+        "block_core_navigation_link_build_css_font_sizes",
+        "block_core_navigation_link_render_submenu_icon",
+        "block_core_navigation_submenu_render_submenu_icon",
+        "delete_users_add_js"
+    ]
+}
