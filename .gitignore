@@ -1,0 +1,5 @@
+vendor/
+.cache/
+_site/
+.DS_Store
+.phpunit.cache/
