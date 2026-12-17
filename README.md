@@ -103,7 +103,7 @@ php bin/build.php --force         # rebuild everything
 vendor/bin/phpunit                # unit tests, schemas and known facts
 ```
 
-The first full build downloads about 150 MB of PHP files into `.cache/`.
+The first full build takes about two minutes and keeps about 75 MB in `.cache/`. The built `data/` folder is about 170 MB, 441 releases at the time of writing.
 
 ## Licence
 
