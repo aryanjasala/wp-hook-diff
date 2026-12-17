@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aryanjasala.github.io/wp-hook-diff/schema/hooks.schema.json",
+  "title": "Hooks and deprecated functions in one WordPress release",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "hooks", "deprecated_functions"],
+  "definitions": {
+    "deprecation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "replacement"],
+      "properties": {
+        "version": { "type": ["string", "null"] },
+        "replacement": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "properties": {
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$" },
+    "hooks": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "files", "dynamic", "since", "deprecated"],
+        "properties": {
+          "type": { "enum": ["action", "filter"] },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^[^\\s:]+\\.php:\\d+$" }
+          },
+          "dynamic": { "type": "boolean" },
+          "since": { "type": ["string", "null"], "pattern": "^\\d+\\.\\d+(\\.\\d+)*$" },
+          "deprecated": {
+            "oneOf": [ { "type": "null" }, { "$ref": "#/definitions/deprecation" } ]
+          }
+        }
+      }
+    },
+    "deprecated_functions": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/deprecation" }
+    }
+  }
+}

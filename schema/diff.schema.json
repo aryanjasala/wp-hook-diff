@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aryanjasala.github.io/wp-hook-diff/schema/diff.schema.json",
+  "title": "Hook changes between two WordPress releases",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["from", "to", "added", "removed", "deprecated", "changed", "deprecated_functions_added"],
+  "definitions": {
+    "names": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+  },
+  "properties": {
+    "from": { "type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$" },
+    "to": { "type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$" },
+    "added": { "$ref": "#/definitions/names" },
+    "removed": { "$ref": "#/definitions/names" },
+    "deprecated": { "$ref": "#/definitions/names" },
+    "changed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "what"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "what": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "deprecated_functions_added": { "$ref": "#/definitions/names" }
+  }
+}
