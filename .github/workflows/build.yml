@@ -1,0 +1,129 @@
+name: Build data
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['data/**', '*.md']
+  pull_request:
+  schedule:
+    # Daily. Builds only when WordPress has a release data/ does not have.
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild every tag
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # GitHub-hosted runners only: this is a public repository.
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    outputs:
+      built: ${{ steps.check.outputs.build }}
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+
+      - run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Unit tests
+        run: vendor/bin/phpunit --filter 'ExtractorTest|DiffTest'
+
+      - name: Check for a new release
+        id: check
+        run: |
+          php bin/check-release.php
+          if [ "${{ github.event_name }}" != schedule ] || grep -q '^new=true' "$GITHUB_OUTPUT"; then
+            echo build=true >> "$GITHUB_OUTPUT"
+          else
+            echo build=false >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Restore the extraction cache
+        if: steps.check.outputs.build == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/blobs
+          key: blobs-${{ hashFiles('src/**', 'composer.lock') }}-${{ github.run_id }}
+          restore-keys: blobs-${{ hashFiles('src/**', 'composer.lock') }}-
+
+      - name: Build
+        if: steps.check.outputs.build == 'true'
+        run: php bin/build.php ${{ inputs.force && '--force' || '' }}
+
+      - name: Save the extraction cache
+        if: steps.check.outputs.build == 'true' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/blobs
+          key: blobs-${{ hashFiles('src/**', 'composer.lock') }}-${{ github.run_id }}
+
+      - name: Test the data
+        run: vendor/bin/phpunit
+
+      - name: Commit data
+        id: commit
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo changed=false >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          latest=$(php -r 'echo json_decode(file_get_contents("data/meta.json"), true)["latest"];')
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet -m "data: build to WordPress ${latest}"
+          git pull --rebase --quiet origin main
+          git push --quiet origin HEAD:main
+          echo changed=true >> "$GITHUB_OUTPUT"
+
+  pages:
+    needs: build
+    if: >-
+      github.event_name != 'pull_request' && github.ref == 'refs/heads/main' &&
+      (needs.build.outputs.changed == 'true' || github.event_name != 'schedule')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - run: php bin/site.php _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
