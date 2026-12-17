@@ -33,7 +33,7 @@ jobs:
       built: ${{ steps.check.outputs.build }}
       changed: ${{ steps.commit.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -58,7 +58,7 @@ jobs:
 
       - name: Restore the extraction cache
         if: steps.check.outputs.build == 'true'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .cache/blobs
           key: blobs-${{ hashFiles('src/**', 'composer.lock') }}-${{ github.run_id }}
@@ -70,7 +70,7 @@ jobs:
 
       - name: Save the extraction cache
         if: steps.check.outputs.build == 'true' && github.event_name != 'pull_request'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .cache/blobs
           key: blobs-${{ hashFiles('src/**', 'composer.lock') }}-${{ github.run_id }}
@@ -108,7 +108,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
 
@@ -119,11 +119,11 @@ jobs:
 
       - run: php bin/site.php _site
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
