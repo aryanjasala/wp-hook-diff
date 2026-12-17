@@ -122,13 +122,11 @@ final class Source {
 			return;
 		}
 
-		$missing = [];
-		$check   = $this->git( [ 'cat-file', '--batch-check' ], implode( "\n", $ids ) . "\n", [ 'GIT_NO_LAZY_FETCH' => '1' ] );
-		foreach ( explode( "\n", $check ) as $line ) {
-			if ( str_ends_with( $line, ' missing' ) ) {
-				$missing[] = strtok( $line, ' ' );
-			}
-		}
+		// Download every wanted blob in batches. Asking git which ones are
+		// missing first is not portable: older versions fetch each missing
+		// blob one by one while checking. Ids come from the extraction cache
+		// misses, so they are rarely already here.
+		$missing = $ids;
 
 		foreach ( array_chunk( $missing, 5000 ) as $chunk ) {
 			$this->git(
